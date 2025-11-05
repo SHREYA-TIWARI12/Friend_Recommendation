@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Friend Recommender (Graphs + BFS)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Social Network Friend Recommendation</h1>
+    <p>ADSA: Graph (Adjacency List), BFS, Queue, Complexity</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Controls</h2>
+
+      <div class="row">
+        <input id="userName" placeholder="Add user (e.g., Alice)" />
+        <button id="addUserBtn">Add User</button>
+      </div>
+
+      <div class="row">
+        <input id="u1" placeholder="Friendship: user A" />
+        <input id="u2" placeholder="Friendship: user B" />
+        <button id="addEdgeBtn">Add Friendship (Undirected)</button>
+      </div>
+
+      <div class="row">
+        <select id="targetUser"></select>
+        <button id="recommendBtn">Recommend Friends</button>
+        <label class="small">
+          <input type="checkbox" id="useJaccard" />
+          Rank by Jaccard
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="resetBtn">Reset Sample Data</button>
+        <button id="clearBtn">Clear Graph</button>
+      </div>
+
+      <div id="output"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Network View</h2>
+      <svg id="graphView" width="800" height="500"></svg>
+      <p class="small">Click a node to view recommendations.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How it Works</h2>
+      <ul>
+        <li>Graph = Map&lt;string, Set&lt;string&gt;&gt;</li>
+        <li>BFS → friends-of-friends at distance 2</li>
+        <li>Sort by mutual friends / Jaccard</li>
+        <li>Time: O(V + E) + Set intersections</li>
+      </ul>
+    </section>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
